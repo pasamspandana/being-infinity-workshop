@@ -2,3 +2,28 @@ h1 {
     /*property : value */
     color:red;
 }
+
+.card{
+    border-style : solid;
+    border-width : 2px;
+    border-color : black;
+    width : 400px;
+    border-radius : 25px;
+    overflow : hidden;
+    text-align : center;
+    background-color : gray;
+    margin-left: auto;
+    margin-right: auto;
+}
+.card img{
+    width: 100%;
+}
+.card button{
+    padding: 10px;
+    width: 70%;
+    margin-bottom: 15px;
+}
+.card button:hover{
+    background-color: burlywood;
+    cursor: pointer;
+}

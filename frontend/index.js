@@ -1,5 +1,43 @@
-// Display a message in the browser console
-console.log("JavaScript is connected successfully!");
+var users=[
+    {
+        "name": "John Doe",
+        "gender": "Male",
+        "image":"john.png"
+    },
+    {
+        "name": "Jane Doe",
+        "gender": "Female",
+        "image":"jane.png"
+    }
+]
+var curId=0;
 
-// Change the heading text
-document.querySelector("h1").textContent = "Hello from JavaScript";
+function toggleuser(){
+    curId=(curId+1) % users.length;
+    var userImage = document.getElementById("user-image");
+    var userName = document.getElementById("user-name");
+    var userGender = document.getElementById("user-gender");
+
+    userImage.src=users[curId].image;
+    userName.innerHTML=users[curId].name;
+    userGender.innerHTML=users[curId].gender;
+}
+
+function randomuser(){
+    fetch("https://randomuser.me/api/")
+        .then(function(res){
+            return res.json();
+        })
+        .then(function(data){
+            var userImage = document.getElementById("user-image");
+            var userName = document.getElementById("user-name");
+            var userGender = document.getElementById("user-gender");
+
+            userImage.src=data.results[0].picture.large;
+            userName.innerHTML=data.results[0].name.first + " " + data.results[0].name.last;
+            userGender.innerHTML=data.results[0].gender;
+        })
+        .catch(function(err){
+            console.log(err);
+        })
+}
